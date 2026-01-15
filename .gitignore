@@ -110,27 +110,32 @@ build/
 services/smart-guard/smart-guard
 
 # ==================================
-# 6. Infrastructure & Data (关键数据安全)
+# 6. Infrastructure & Data (HA 强力瘦身版)
 # ==================================
-# Home Assistant
-# 忽略 HA 的本地数据库文件 (这是 SQLite，很大且不需要版本控制)
-infra/home-assistant/config/home-assistant_v2.db
-infra/home-assistant/config/home-assistant_v2.db-shm
-infra/home-assistant/config/home-assistant_v2.db-wal
-infra/home-assistant/config/home-assistant.log
 
-# 敏感配置 (HA 推荐使用 secrets.yaml 存储密码，并将其忽略)
+# 1. 忽略数据库 (最重要！这东西几十MB甚至上GB，且时刻在变)
+infra/home-assistant/config/*.db
+infra/home-assistant/config/*.db-shm
+infra/home-assistant/config/*.db-wal
+infra/home-assistant/config/*.log
+
+# 2. 忽略 Python 依赖缓存 (这也是文件数量爆炸的元凶)
+# HA 启动时会自动下载这些，绝对不要提交到 Git
+infra/home-assistant/config/deps/
+infra/home-assistant/config/pycache/
+infra/home-assistant/config/__pycache__/
+
+# 3. 忽略备份和临时文件
+infra/home-assistant/config/backups/
+infra/home-assistant/config/tmp/
+infra/home-assistant/config/tts/
+
+# 4. 忽略敏感信息
 infra/home-assistant/config/secrets.yaml
-# 这里的 .cloud 是 HA Cloud 的缓存，不需要提交
-infra/home-assistant/config/.cloud/
+
+# 5. 忽略 HA 内部注册表 (按需选择)
+# .storage 里面存放了你的 Dashboard 布局、设备注册列表等。
+# 建议：作为开发者，先忽略它，因为里面的 JSON 文件变化非常频繁且琐碎。
 infra/home-assistant/config/.storage/
-
-# MySQL 数据持久化目录 (绝对不能提交数据库文件！)
-infra/mysql/data/
-
-# Mosquitto (MQTT) 数据和日志
-infra/mosquitto/data/
-infra/mosquitto/log/
-
-# Docker 临时文件
-.docker/
+infra/home-assistant/config/.cloud/
+infra/home-assistant/config/.google.token

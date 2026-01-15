@@ -4,7 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "---------------- INFRA (Home Assistant) ----------------": "",
+    "ha:up": "docker-compose -f infra/home-assistant/docker-compose.yml up -d",
+    "ha:down": "docker-compose -f infra/home-assistant/docker-compose.yml down",
+    "ha:restart": "docker-compose -f infra/home-assistant/docker-compose.yml restart",
+    "ha:logs": "docker-compose -f infra/home-assistant/docker-compose.yml logs -f",
+    "---------------- FRONTEND ----------------": "",
+    "web:dev": "pnpm --filter web-admin dev"
   },
   "keywords": [],
   "author": "",
