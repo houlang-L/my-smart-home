@@ -1,0 +1,4 @@
+packages:
+  - 'apps/web-admin'
+  - 'services/home-api'    # NestJS 放这里
+  - 'packages/*'           # 共享工具库

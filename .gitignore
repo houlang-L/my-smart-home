@@ -1,0 +1,136 @@
+# ==================================
+# 1. 全局通用 (Global & OS)
+# ==================================
+# 操作系统生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 编辑器/IDE 配置 (个人配置不应上传)
+.idea/
+.vscode/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.iml
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==================================
+# 2. Node.js (React / NestJS / Root)
+# ==================================
+node_modules/
+.npm/
+dist/
+build/
+coverage/
+
+# 环境变量 (绝对不要提交！)
+.env
+.env.*
+!.env.example
+*.env
+
+# Umi 4 (Web Admin) 特定缓存
+.umi/
+.umi-production/
+src/.umi/
+src/.umi-production/
+.mfsu/
+
+# NestJS 特定
+services/home-api/dist/
+
+# ==================================
+# 3. Flutter (Mobile App)
+# ==================================
+# Flutter/Dart 工具和构建产物
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Android 生成文件
+apps/mobile-app/android/app/libs/
+apps/mobile-app/android/idea/
+apps/mobile-app/android/.gradle/
+apps/mobile-app/android/build/
+apps/mobile-app/android/local.properties
+
+# iOS 生成文件
+apps/mobile-app/ios/Flutter/App.framework
+apps/mobile-app/ios/Flutter/Flutter.framework
+apps/mobile-app/ios/Flutter/Generated.xcconfig
+apps/mobile-app/ios/Flutter/app.flx
+apps/mobile-app/ios/Flutter/app.zip
+apps/mobile-app/ios/ServiceDefinitions.json
+apps/mobile-app/ios/Runner/GeneratedPluginRegistrant.*
+
+# ==================================
+# 4. Java (Data Center / Spring Boot)
+# ==================================
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+
+# Gradle (如果你用 Gradle)
+.gradle/
+build/
+
+# Java 编译文件
+*.class
+*.jar
+*.war
+*.ear
+
+# ==================================
+# 5. Go (Smart Guard)
+# ==================================
+# 编译后的二进制文件 (通常没有扩展名或 .exe)
+*.exe
+*.test
+*.out
+
+# 忽略你的 Go 服务编译出的二进制文件名 (假设叫 smart-guard)
+services/smart-guard/smart-guard
+
+# ==================================
+# 6. Infrastructure & Data (关键数据安全)
+# ==================================
+# Home Assistant
+# 忽略 HA 的本地数据库文件 (这是 SQLite，很大且不需要版本控制)
+infra/home-assistant/config/home-assistant_v2.db
+infra/home-assistant/config/home-assistant_v2.db-shm
+infra/home-assistant/config/home-assistant_v2.db-wal
+infra/home-assistant/config/home-assistant.log
+
+# 敏感配置 (HA 推荐使用 secrets.yaml 存储密码，并将其忽略)
+infra/home-assistant/config/secrets.yaml
+# 这里的 .cloud 是 HA Cloud 的缓存，不需要提交
+infra/home-assistant/config/.cloud/
+infra/home-assistant/config/.storage/
+
+# MySQL 数据持久化目录 (绝对不能提交数据库文件！)
+infra/mysql/data/
+
+# Mosquitto (MQTT) 数据和日志
+infra/mosquitto/data/
+infra/mosquitto/log/
+
+# Docker 临时文件
+.docker/
