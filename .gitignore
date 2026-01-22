@@ -139,3 +139,8 @@ infra/home-assistant/config/secrets.yaml
 infra/home-assistant/config/.storage/
 infra/home-assistant/config/.cloud/
 infra/home-assistant/config/.google.token
+
+# 6. 忽略其他可能的大文件
+*.db
+*.mv.db
+*.trace.db
